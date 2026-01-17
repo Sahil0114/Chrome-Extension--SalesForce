@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Salesforce CRM Extractor",
+  "version": "1.0",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*.salesforce.com/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.salesforce.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ]
+}
